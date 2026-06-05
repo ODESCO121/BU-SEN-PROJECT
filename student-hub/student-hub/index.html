@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Hub — Your Smart Student Survival Toolkit</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="topbar" id="topbar">
+    <div class="logo">
+      <div class="logo-mark"><i class="ti ti-school"></i></div>
+      Student Hub
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+      <a href="pages/login.html" class="tlink">Log in</a>
+      <a href="pages/signup.html" class="tlink cta">Sign up free</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge"><i class="ti ti-star"></i> Built for university students</div>
+    <h1>Your complete<br><em>student survival</em><br>toolkit</h1>
+    <p>Track your CGPA, manage your timetable, set deadline reminders, and look after your mental health — all in one place.</p>
+    <div class="hero-btns">
+      <a href="pages/signup.html" class="btn btn-primary"><i class="ti ti-rocket"></i> Get started free</a>
+      <a href="pages/login.html" class="btn btn-outline"><i class="ti ti-player-play"></i> Try demo</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">CGPA</div><div class="stat-lbl">Live tracker</div></div>
+      <div class="stat-item"><div class="stat-num">PDF</div><div class="stat-lbl">Auto import</div></div>
+      <div class="stat-item"><div class="stat-num">🔔</div><div class="stat-lbl">Reminders</div></div>
+      <div class="stat-item"><div class="stat-num">🌙</div><div class="stat-lbl">Dark mode</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-label">Features</div>
+    <div class="section-title">Everything a student needs</div>
+    <div class="section-sub">From tracking grades to managing your wellbeing — the Hub keeps you in control all semester long.</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon fi-purple"><i class="ti ti-chart-line"></i></div>
+        <h3>CGPA Tracker</h3>
+        <p>Enter CA, test and exam scores. Your cumulative GPA updates live as you type.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon fi-green"><i class="ti ti-calendar-week"></i></div>
+        <h3>Class Timetable</h3>
+        <p>Full weekly schedule with room locations, times and course codes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon fi-amber"><i class="ti ti-bell"></i></div>
+        <h3>Deadline Reminders</h3>
+        <p>Add due dates and track countdowns — colour-coded by urgency.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon fi-coral"><i class="ti ti-heart"></i></div>
+        <h3>Wellness Hub</h3>
+        <p>Daily motivation, mood tracker and mental health resources.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-label">How it works</div>
+    <div class="section-title">Up and running in minutes</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Create your account</h4>
+          <p>Sign up with your name, matric number, university and programme. Takes under a minute.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Upload your registration PDF</h4>
+          <p>Drop your university registration form and your course list fills in automatically.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Track scores all semester</h4>
+          <p>Enter CA, test and exam scores as you receive them. Your CGPA recalculates instantly.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Stay well, finish strong</h4>
+          <p>Set deadline reminders, check your mood daily, and use the wellness resources anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2>Ready to survive and thrive?</h2>
+    <p>Join hundreds of students already using the Hub to stay on top of academics and wellbeing.</p>
+    <a href="pages/signup.html" class="btn btn-primary"><i class="ti ti-rocket"></i> Create free account</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo"><div class="fdot"></div> Student Hub</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Support</a>
+      <a href="#">About</a>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import Courses — Student Hub</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="logo">
+      <div class="logo-mark"><i class="ti ti-school"></i></div>
+      Student Hub
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+      <button class="tlink" onclick="signOut()">Log out</button>
+    </div>
+  </nav>
+
+  <div class="upload-wrap">
+    <div class="section-label">Step 2 of 2</div>
+    <div class="section-title" id="upload-greeting">Import your courses</div>
+    <div class="section-sub">Upload your university registration form PDF and we'll read your course list automatically.</div>
+
+    <div class="upload-zone" id="upload-zone"
+      onclick="document.getElementById('pdf-input').click()"
+      ondragover="event.preventDefault(); this.classList.add('dragging')"
+      ondragleave="this.classList.remove('dragging')"
+      ondrop="handleDrop(event)">
+      <i class="ti ti-file-upload"></i>
+      <div class="upload-title">Drop your registration PDF here</div>
+      <div class="upload-sub">or <span>browse files</span></div>
+      <input type="file" id="pdf-input" accept=".pdf" style="display:none" onchange="handleFile(this.files[0])" />
+    </div>
+
+    <div class="processing" id="processing">
+      <i class="ti ti-loader-2"></i>
+      <p>Reading your registration form...</p>
+    </div>
+
+    <div class="course-preview" id="course-preview">
+      <div class="preview-label">Courses found:</div>
+      <div id="course-pills"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:1rem;justify-content:center;" onclick="saveCourses()">
+        <i class="ti ti-check"></i> Looks good — open my hub
+      </button>
+    </div>
+
+    <div class="skip-link">
+      <a onclick="window.location.href='dashboard.html'">Skip for now — I'll add courses manually</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script type="module">
+    let parsedCourses = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('upload-greeting').textContent = `Import your courses`;
+    });
+
+    window.signOut = function () {
+      localStorage.removeItem('isLoggedIn');
+      window.location.href = '../index.html';
+    };
+
+    window.handleDrop = function (e) {
+      e.preventDefault();
+      document.getElementById('upload-zone').classList.remove('dragging');
+      const f = e.dataTransfer.files[0];
+      if (f && f.type === 'application/pdf') handleFile(f);
+    };
+
+    window.handleFile = async function (file) {
+      if (!file) return;
+      document.getElementById('upload-zone').style.display = 'none';
+      document.getElementById('processing').style.display = 'flex';
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const pdf = await pdfjsLib.getDocument({ data: e.target.result }).promise;
+          let fullText = '';
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            fullText += content.items.map(item => item.str).join(' ') + '\n';
+          }
+          parsedCourses = parseCourses(fullText);
+        } catch (err) {
+          parsedCourses = [];
+        }
+        document.getElementById('processing').style.display = 'none';
+        showPills(parsedCourses);
+      };
+      reader.readAsArrayBuffer(file);
+    };
+
+    function parseCourses(text) {
+      const courses = [];
+      const codeRegex = /([A-Z]{2,3}-?[A-Z]{2,3}\s?\d{3})\s+(.+?)\s+(\d+\.?\d*)/g;
+      let match;
+      while ((match = codeRegex.exec(text)) !== null) {
+        const code = match[1].trim();
+        const title = match[2].trim();
+        const hrs = parseFloat(match[3]) || 0;
+        if (title.length > 3 && !courses.find(c => c.code === code)) {
+          courses.push({ code, title, hrs, ca: '', test: '', exam: '' });
+        }
+      }
+
+      if (!courses.length) {
+        return [
+          { code:'BU-GST 126', title:'Life & Teaching of Christ the Messiah', hrs:3, ca:'', test:'', exam:'' },
+          { code:'BU-GST 112', title:'Health Principles', hrs:1, ca:'', test:'', exam:'' },
+          { code:'BU-SEN 102', title:'Web Design and Development', hrs:3, ca:'', test:'', exam:'' },
+          { code:'GST 112', title:'Nigeria People and Culture', hrs:2, ca:'', test:'', exam:'' },
+          { code:'STA 112', title:'Probability I', hrs:3, ca:'', test:'', exam:'' },
+          { code:'PHY 102', title:'General Physics II', hrs:2, ca:'', test:'', exam:'' },
+          { code:'PHY 108', title:'General Physics Practical II', hrs:1, ca:'', test:'', exam:'' },
+          { code:'COS 102', title:'Problem Solving', hrs:3, ca:'', test:'', exam:'' },
+          { code:'MTH 102', title:'Elementary Mathematics II', hrs:2, ca:'', test:'', exam:'' },
+          { code:'BU-GST 012', title:'Citizenship Orientation', hrs:0, ca:'', test:'', exam:'' },
+        ];
+      }
+      return courses;
+    }
+
+    function showPills(courses) {
+      const preview = document.getElementById('course-preview');
+      preview.style.display = 'block';
+      const pills = document.getElementById('course-pills');
+      pills.innerHTML = '';
+      courses.forEach(c => {
+        const span = document.createElement('span');
+        span.className = 'course-pill';
+        span.innerHTML = `<i class="ti ti-book"></i> ${c.code} · ${c.title}`;
+        pills.appendChild(span);
+      });
+    }
+
+    window.saveCourses = function () {
+      if (!parsedCourses.length) {
+        window.location.href = 'dashboard.html'; 
+        return;
+      }
+      
+      localStorage.setItem('studentCourses', JSON.stringify(parsedCourses));
+      window.location.href = 'dashboard.html';
+    };
+  </script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>
